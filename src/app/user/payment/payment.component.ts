@@ -34,7 +34,7 @@ export class PaymentComponent implements OnInit {
 
   customer: any = {};
 
-  private api = 'https://grocerysiteback.onrender.com//api/orders';
+  private api = 'https://grocerysiteback.onrender.com/api/orders';
 
   constructor(
     private route: ActivatedRoute,

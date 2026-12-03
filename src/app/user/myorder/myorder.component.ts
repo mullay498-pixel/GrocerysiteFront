@@ -19,7 +19,7 @@ export class MyOrdersComponent implements OnInit {
   ngOnInit() {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
 
-    this.http.get<any[]>('https://grocerysiteback.onrender.com//api/orders/my/' + user.id)
+    this.http.get<any[]>('https://grocerysiteback.onrender.com/api/orders/my/' + user.id)
       .subscribe({
         next: (data) => {
           this.orders = data.map(o => ({

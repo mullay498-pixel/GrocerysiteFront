@@ -24,7 +24,7 @@ export class LoginComponent {
       return;
     }
 
-    this.http.post<any>('https://grocerysiteback.onrender.com//api/users/login', {
+    this.http.post<any>('https://grocerysiteback.onrender.com/api/users/login', {
       email: this.email,
       password: this.password
     }).subscribe({

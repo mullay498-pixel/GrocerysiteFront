@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
-  private url = 'https://grocerysiteback.onrender.com//api/users';
+  private url = 'https://grocerysiteback.onrender.com/api/users';
 
   constructor(private http: HttpClient) {}
 

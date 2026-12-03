@@ -20,7 +20,7 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     const saved = JSON.parse(localStorage.getItem('user') || '{}');
 
-    this.http.get<any>('https://grocerysiteback.onrender.com//api/users/' + saved.id).subscribe({
+    this.http.get<any>('https://grocerysiteback.onrender.com/api/users/' + saved.id).subscribe({
       next: (res) => {
         this.user = res.user;
         localStorage.setItem('user', JSON.stringify({ ...saved, ...res.user, id: res.user._id }));
@@ -32,7 +32,7 @@ export class ProfileComponent implements OnInit {
   save() {
   const id = this.user._id || this.user.id;
 
-  this.http.put<any>('https://grocerysiteback.onrender.com//api/users/' + id, {
+  this.http.put<any>('https://grocerysiteback.onrender.com/api/users/' + id, {
     name: this.user.name,
     phone: this.user.phone
   }).subscribe({

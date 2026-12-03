@@ -72,7 +72,7 @@ export class CheckoutComponent {
       }))
     };
 
-    this.http.post<any>('https://grocerysiteback.onrender.com//api/orders', order).subscribe({
+    this.http.post<any>('https://grocerysiteback.onrender.com/api/orders', order).subscribe({
       next: (res) => {
         this.cart.clear();
         this.router.navigate(['/user/payment', res.order._id]);

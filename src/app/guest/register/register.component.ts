@@ -42,7 +42,7 @@ export class RegisterComponent {
       return;
     }
 
-    this.http.post('https://grocerysiteback.onrender.com//api/users/register', {
+  this.http.post('https://grocerysiteback.onrender.com/api/users/register', {
       name: this.name,
       email: this.email,
       phone: this.phone,

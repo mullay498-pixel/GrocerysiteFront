@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 @Injectable({ providedIn: 'root' })
 export class OrderService {
 
-  private url = 'https://grocerysiteback.onrender.com//api/orders';
+  private url = 'https://grocerysiteback.onrender.com/api/orders';
 
   constructor(private http: HttpClient) {}
 

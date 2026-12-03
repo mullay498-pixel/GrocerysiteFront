@@ -24,7 +24,7 @@ export class DashboardComponent implements OnInit {
   }
   ngOnInit(): void {
     this.http.get<any>(
-      'https://grocerysiteback.onrender.com//api/dashboard'
+      'https://grocerysiteback.onrender.com/api/dashboard'
     ).subscribe({
       next: (data) => {
         this.totalProducts = data.totalProducts;
