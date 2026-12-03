@@ -1,1 +1,1 @@
-export const SERVER_URL = "https://grocerysiteback.onrender.com//api";
+export const SERVER_URL = "https://grocerysiteback.onrender.com/api";
