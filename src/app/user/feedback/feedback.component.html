@@ -1,0 +1,20 @@
+<div class="feedback-page">
+  <div class="feedback-card">
+    <h2 class="title">Feedback</h2>
+    <p class="subtitle">Share your experience with us.</p>
+
+    <input class="field" [(ngModel)]="form.name"  placeholder="name" autocomplete="off" />
+    <input class="field" [(ngModel)]="form.email" placeholder="email" autocomplete="off" />
+
+    <label class="label">Rating</label>
+    <select class="field" [(ngModel)]="form.rating">
+      <option *ngFor="let r of ratings" [value]="r">{{ r }} ★</option>
+    </select>
+
+    <textarea class="field" [(ngModel)]="form.message" rows="5" placeholder="Your feedback"></textarea>
+
+    <button class="btn" (click)="send()">Submit Feedback</button>
+
+    <p class="success" *ngIf="sent">Thank you! We have received your feedback.</p>
+  </div>
+</div>

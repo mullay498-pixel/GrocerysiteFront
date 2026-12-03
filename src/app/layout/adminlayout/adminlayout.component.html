@@ -1,0 +1,30 @@
+<div class="admin-layout">
+
+  <div class="sidebar">
+    <h2>Grocery Admin</h2>
+    <hr>
+
+    <a routerLink="/admin/dashboard">Dashboard</a>
+    <a routerLink="/admin/manage-products">Manage Products</a>
+    <a routerLink="/admin/manage-categories">Manage Categories</a>
+    <a routerLink="/admin/manage-order">Manage Orders</a>
+    <a routerLink="/admin/manage-user">Manage Users</a>
+    <a routerLink="/admin/manage-contact">Manage contact</a>
+    <a routerLink="/admin/manage-feedback">Manage Feedback</a>
+    <a routerLink="/admin/manage-payment">Manage Payment</a>
+
+    <a routerLink="/">Logout</a>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <h3>Grocery Shopping Admin Panel</h3>
+      <span>Welcome, Admin</span>
+    </div>
+
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>

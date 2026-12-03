@@ -1,0 +1,47 @@
+<div class="container py-5">
+
+  <h2 class="text-center mb-4">Our Products</h2>
+
+  <div class="category-buttons">
+    <button>All</button>
+    <button>Fruits</button>
+    <button>Vegetables</button>
+    <button>Dairy Products</button>
+    <button>Bakery</button>
+    <button>Snacks</button>
+    <button>Beverages</button>
+    <button>Grocery & Staples</button>
+    <button>Household Products</button>
+  </div>
+
+  <div class="row g-4">
+
+    <div class="col-md-3" *ngFor="let product of products">
+
+      <div class="card h-100 text-center shadow-sm p-3">
+
+        <img [src]="product.image" [alt]="product.name"
+     style="width:100%; height:160px; object-fit:cover; border-radius:8px;">
+
+        <div class="card-body">
+
+          <h5>{{ product.name }}</h5>
+
+          <p class="text-success fw-bold">
+            ₹{{ product.price }}
+          </p>
+
+          <button class="btn btn-success"
+                  (click)="addToCart(product)">
+            Add to Cart
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

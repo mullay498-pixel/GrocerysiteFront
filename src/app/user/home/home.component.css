@@ -1,0 +1,64 @@
+.hero-section {
+  background: linear-gradient(120deg, #e4f8df, #f8fff5);
+  padding: 75px 0;
+}
+
+.hero-title {
+  font-size: 45px;
+  font-weight: 700;
+  color: #225c35;
+  margin: 20px 0;
+}
+
+.grocery-image {
+  background: white;
+  padding: 50px 15px;
+  border-radius: 25px;
+  font-size: 65px;
+  box-shadow: 0 5px 20px #dce8d9;
+}
+
+.grocery-image p {
+  font-size: 20px;
+  color: #218b45;
+  margin-top: 15px;
+}
+
+.category-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px 10px;
+  text-align: center;
+  box-shadow: 0 3px 12px #e1e8df;
+  height: 100%;
+}
+
+.category-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.benefits-section {
+  background: #eff8ec;
+}
+
+.benefit-icon {
+  font-size: 40px;
+  color: #198754;
+  display: block;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-section {
+    padding: 45px 0;
+  }
+
+  .grocery-image {
+    font-size: 45px;
+  }
+}

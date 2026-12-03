@@ -1,0 +1,39 @@
+<div class="page">
+  <h1>Manage Products</h1>
+
+  <div class="form">
+    <input [(ngModel)]="product.name" placeholder="Product name" />
+    <input [(ngModel)]="product.category" placeholder="Category" />
+    <input type="number" [(ngModel)]="product.price" placeholder="Price" />
+    <input type="number" [(ngModel)]="product.stock" placeholder="Stock" />
+    
+    <button class="save" (click)="save()">{{ isEdit ? 'Update' : 'Add' }}</button>
+    <button *ngIf="isEdit" class="cancel" (click)="reset()">Cancel</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p._id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>₹{{ p.price }}</td>
+        <td>{{ p.stock }}</td>
+        <td>
+          <button class="edit" (click)="edit(p)">Edit</button>
+          <button class="del" (click)="delete(p._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

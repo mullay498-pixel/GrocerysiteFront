@@ -1,0 +1,39 @@
+<div class="page">
+  <h1>Manage Orders</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Products</th>
+        <th>Payment</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of orders">
+        <td>#{{ o.shortId}}</td>
+        <td>{{ o.name }}</td>
+        <td>{{ o.products }}</td>
+        <td>{{ o.paymentMethod }}<small>({{ o.paymentStatus || 'Pending'}})</small></td>
+        <td>₹{{ o.totalAmount  }}</td>
+        <td>
+          <select [(ngModel)]="o.status"
+        (ngModelChange)="updateStatus(o)"
+        [class.placed]="o.status === 'Pending'"
+        [class.shipped]="o.status === 'Shipped'"
+        [class.delivered]="o.status === 'Delivered'"
+        [class.cancelled]="o.status === 'Cancelled'">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+        </td>
+        <td>
+          <button class="del" (click)="delete(o._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,32 @@
+<div class="page">
+  <h1>Manage Categories</h1>
+
+  <div class="form">
+    <input [(ngModel)]="category.name" placeholder="Category name" />
+    <input [(ngModel)]="category.description" placeholder="Description" />
+    <button class="save" (click)="save()">{{ isEdit ? 'Update' : 'Add' }}</button>
+    <button *ngIf="isEdit" class="cancel" (click)="reset()">Cancel</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of categories">
+        <td>{{ c._id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.description }}</td>
+        <td>
+          <button class="edit" (click)="edit(c)">Edit</button>
+          <button class="del" (click)="delete(c._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,14 @@
+<div class="page">
+  <h2 class="title">What Our Customers Say</h2>
+  <p class="subtitle">Real feedback from FreshMart shoppers.</p>
+
+  <p class="empty" *ngIf="feedbacks.length === 0">No feedback yet.</p>
+
+  <div class="grid">
+    <div class="card" *ngFor="let f of feedbacks">
+      <div class="stars">{{ stars(f.rating) }}</div>
+      <p class="msg">"{{ f.message }}"</p>
+      <p class="name">- {{ f.name }}</p>
+    </div>
+  </div>
+</div>

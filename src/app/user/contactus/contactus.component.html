@@ -1,0 +1,10 @@
+<div class="contact">
+  <h2 style="color: green; text-align: center;">Contact Us</h2>
+  
+  <input [(ngModel)]="form.name" placeholder="Your name" autocomplete="off"/>
+  <input [(ngModel)]="form.email" placeholder="Your email" autocomplete="off"/>
+  <textarea [(ngModel)]="form.message" rows="5" placeholder="Your message"></textarea>
+  <button (click)="send()">Send Message</button>
+
+  <p class="success" *ngIf="sent">Thank you! Your message has been sent.</p>
+</div>

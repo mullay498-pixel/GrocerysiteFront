@@ -1,0 +1,89 @@
+.checkout-page {
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #f7f9f7;
+  min-height: 80vh;
+}
+
+.checkout-page h1 {
+  text-align: center;
+  color: #218838;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.checkout-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.checkout-container h2 {
+  color: #218838;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.order-summary {
+  background: #eef8ee;
+  padding: 18px;
+  margin-top: 25px;
+  border-radius: 8px;
+}
+
+.order-summary h3 {
+  color: #218838;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: #218838;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #218838;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+}

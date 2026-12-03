@@ -1,0 +1,53 @@
+<div class="container py-5">
+  <h2 class="text-center mb-4" style="color:green";>My Cart</h2>
+
+  @if (cartItems.length === 0) {
+    <div class="text-center">
+      <p class="text-muted">Your cart is empty.</p>
+      <a routerLink="/user/products" class="btn btn-success">Shop Now</a>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table align-middle text-center">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of cartItems; track $index) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>₹{{ item.price }}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-success"
+                        (click)="decreaseQuantity($index)">-</button>
+                <span class="mx-2">{{ item.quantity }}</span>
+                <button class="btn btn-sm btn-outline-success"
+                        (click)="increaseQuantity($index)">+</button>
+              </td>
+              <td>₹{{ item.price * item.quantity }}</td>
+              <td>
+                <button class="btn btn-sm btn-danger"
+                        (click)="removeItem($index)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-end">
+      <h4>Total: ₹{{ totalAmount }}</h4>
+      <a routerLink="/user/checkout" class="btn btn-success mt-2">
+        Proceed to Checkout
+      </a>
+    </div>
+  }
+</div>

@@ -1,0 +1,36 @@
+<div class="page">
+  <h1>Manage Contact Messages</h1>
+
+  <div class="card-box">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of contacts; track c._id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.message }}</td>
+            <td>{{ c.createdAt | date: 'dd MMM yyyy' }}</td>
+            <td>
+              <button class="delete-btn" (click)="deleteContact(c._id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">No messages yet</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

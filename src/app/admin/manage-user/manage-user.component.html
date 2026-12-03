@@ -1,0 +1,51 @@
+<div class="page">
+  <h1>Manage Users</h1>
+
+  <div class="form">
+    <input [(ngModel)]="user.name" placeholder="Full name" />
+    <input [(ngModel)]="user.email" placeholder="Email" />
+    <input [(ngModel)]="user.phone" placeholder="Phone" />
+    <select [(ngModel)]="user.role">
+      <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+    </select>
+    <select [(ngModel)]="user.status">
+      <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+    </select>
+    <button class="save" (click)="save()">{{ isEdit ? 'Update' : 'Add' }}</button>
+    <button *ngIf="isEdit" class="cancel" (click)="reset()">Cancel</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+     <tr *ngFor="let u of users">
+    <td>{{ u._id.slice(-6) }}</td>
+    <td>{{ u.name }}</td>
+    <td>{{ u.email }}</td>
+    <td>{{ u.phone }}</td>
+    <td>{{ u.role }}</td>
+    <td>
+    <span class="badge"
+      [class.active]="u.status === 'Active'"
+      [class.blocked]="u.status === 'Inactive'">
+      {{ u.status }}
+    </span>
+    </td>
+  <td>
+    <button class="edit" (click)="edit(u)">Edit</button>
+    <button class="del" (click)="delete(u._id)">Delete</button>
+  </td>
+</tr>
+    </tbody>
+  </table>
+</div>

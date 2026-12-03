@@ -1,0 +1,49 @@
+.about-page {
+  background-color: #f7fbf8;
+  min-height: 100vh;
+}
+
+.about-hero {
+  background-color: #e4f3e9;
+  padding: 55px 20px;
+}
+
+.about-hero h1 {
+  color: #198754;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.about-hero p {
+  color: #555;
+  font-size: 18px;
+}
+
+.about-image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.about-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 12px;
+  height: 100%;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.about-card h4 {
+  color: #198754;
+  font-weight: bold;
+}
+
+.about-card p {
+  color: #666;
+}
+
+.btn-success {
+  background-color: #198754;
+  border: none;
+}

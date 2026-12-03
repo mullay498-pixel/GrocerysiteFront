@@ -1,0 +1,13 @@
+<div style="padding: 30px; text-align: center;">
+  <h1 style="color: green;">My Orders</h1>
+  <p>Welcome to FreshMart!</p>
+
+  <div *ngFor="let order of orders"
+       style="border: 1px solid #ccc; padding: 20px; margin: 20px auto; max-width: 500px;">
+    <h2>Order #{{ order.id }}</h2>
+    <p>Products: {{ order.products }}</p>
+    <p>Payment: {{ order.payment }}({{order.paymentStatus}})</p>
+    <h3>Total Amount: ₹{{ order.total }}</h3>
+    <p style="color: green;">{{ order.status }}</p>
+  </div>
+</div>

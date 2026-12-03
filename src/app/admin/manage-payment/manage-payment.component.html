@@ -1,0 +1,81 @@
+
+<div class="page">
+
+  <h1>Manage Payments</h1>
+
+  <p class="summary">
+    Total Paid: <b>₹{{ totalPaid }}</b>
+  </p>
+
+  <div class="card-box">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Payment Status</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (o of orders; track o._id) {
+          <tr>
+            <td>#{{ o._id.slice(-6).toUpperCase() }}</td>
+            <td>{{ o.name }}</td>
+            <td>₹{{ o.totalAmount }}</td>
+            <td>{{ o.paymentMethod }}</td>
+
+            <td>
+              <select
+                [ngModel]="o.paymentStatus || 'Pending'"
+                (ngModelChange)="o.paymentStatus = $event"
+                [disabled]="false">
+
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+                <option value="Refunded">Refunded</option>
+
+              </select>
+          </td>
+
+            <td>{{ o.createdAt | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              @if (!o.editing) {
+                <button class="edit-btn" (click)="editPayment(o)">
+                  Edit
+                </button>
+              } @else {
+                <button class="save-btn"
+                  (click)="changeStatus(o, o.paymentStatus)">
+                  Save
+                </button>
+
+                <button class="cancel-btn" (click)="cancelEdit(o)">
+                  Cancel
+                </button>
+              }
+
+              <button class="delete-btn"
+                (click)="deletePayment(o._id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty">No payments yet</td>
+          </tr>
+        }
+      </tbody>
+
+    </table>
+
+  </div>
+</div>

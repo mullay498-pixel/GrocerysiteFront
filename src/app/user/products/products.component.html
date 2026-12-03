@@ -1,0 +1,120 @@
+<div class="container py-5">
+
+  <h2 class="text-center mb-4 products-heading">
+    Our Products
+  </h2>
+
+  <!-- Category Buttons -->
+
+  <div class="category-buttons">
+
+    <button
+      [class.active]="selectedCategory === 'All'"
+      (click)="filterProducts('All')">
+      All
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Fruits'"
+      (click)="filterProducts('Fruits')">
+      Fruits
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Vegetables'"
+      (click)="filterProducts('Vegetables')">
+      Vegetables
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Dairy Products'"
+      (click)="filterProducts('Dairy Products')">
+      Dairy Products
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Bakery'"
+      (click)="filterProducts('Bakery')">
+      Bakery
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Snacks'"
+      (click)="filterProducts('Snacks')">
+      Snacks
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Beverages'"
+      (click)="filterProducts('Beverages')">
+      Beverages
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Grocery & Staples'"
+      (click)="filterProducts('Grocery & Staples')">
+      Grocery & Staples
+    </button>
+
+    <button
+      [class.active]="selectedCategory === 'Household Products'"
+      (click)="filterProducts('Household Products')">
+      Household Products
+    </button>
+
+  </div>
+
+
+  <!-- Product Cards -->
+
+  <div class="row g-4">
+
+    @if (filteredProducts.length > 0) {
+
+      @for (product of filteredProducts; track product.name) {
+
+        <div class="col-6 col-md-3">
+
+          <div class="card h-100 text-center shadow-sm p-3">
+
+            <img
+              [src]="product.image"
+              [alt]="product.name"
+              class="product-image">
+
+            <div class="card-body">
+
+              <h5>{{ product.name }}</h5>
+
+              <p class="text-success fw-bold">
+                ₹{{ product.price }}
+              </p>
+
+              <button
+                class="btn btn-success w-100"
+                (click)="addToCart(product)">
+
+                Add to Cart
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    } @else {
+
+      <div class="no-products">
+        <h4>No Products Available!</h4>
+        <p>Products will be added soon.</p>
+      </div>
+
+    }
+
+  </div>
+
+</div>

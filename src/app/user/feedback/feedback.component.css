@@ -1,0 +1,67 @@
+.feedback-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 15px;
+}
+
+.feedback-card {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.title {
+  color: green;
+  font-weight: bold;
+  margin: 0;
+  text-align: center;
+}
+
+.subtitle {
+  color: #2e7d6b;
+  margin: 0 0 8px;
+}
+
+.label {
+  color: #2e7d6b;
+  font-weight: 600;
+  text-align: left;
+}
+
+.field {
+  padding: 10px;
+  border: 1px solid #2e7d6b;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.field:focus {
+  border-color: #256b5b;
+  box-shadow: 0 0 4px rgba(46, 125, 107, 0.5);
+}
+
+.btn {
+  padding: 12px;
+  background: #2e7d6b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+}
+
+.btn:hover {
+  background: #256b5b;
+}
+
+.success {
+  color: #2e7d6b;
+  font-weight: bold;
+}

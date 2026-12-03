@@ -1,0 +1,143 @@
+<!-- FreshMart Grocery Store Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold text-success fs-3"
+       routerLink="/">
+      <i class="bi bi-basket2-fill"></i>
+      FreshMart
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#groceryNavbar"
+            aria-controls="groceryNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="groceryNavbar">
+
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">
+            <i class="bi bi-house"></i> Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/products"
+             routerLinkActive="active">
+            Products
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/categories"
+             routerLinkActive="active">
+            Categories
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/about-us"
+             routerLinkActive="active">
+            About Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/contactus"
+             routerLinkActive="active">
+            Contact Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/feedback"
+             routerLinkActive="active">
+            Feedback
+          </a>
+        </li>
+
+
+
+      </ul>
+
+      <!-- Cart and Account -->
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+
+        <a class="btn btn-outline-success"
+           routerLink="/login">
+          Login
+        </a>
+
+        <a class="btn btn-success"
+           routerLink="/register">
+          Register
+        </a>
+
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Guest Pages Will Open Here -->
+<main>
+  <router-outlet />
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  
+  <div class="footer-cols">
+    <div class="col">
+      <h4>About FreshMart</h4>
+      <a routerLink="/aboutus">About Us</a>
+      <a routerLink="/contactus">Contact Us</a>
+      <a routerLink="/feedback">Feedback</a>
+    </div>
+
+    <div class="col">
+      <h4>Shop</h4>
+      <a routerLink="/products">Products</a>
+      <a routerLink="/categories">Categories</a>
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </div>
+
+    <div class="col">
+      <h4>Customer Help</h4>
+      <a>Delivery Information</a>
+      <a>Returns &amp; Refunds</a>
+      <a>Payment Options</a>
+      <a>FAQs</a>
+    </div>
+
+    <div class="col">
+      <h4>Contact</h4>
+      <p>Satara, Maharashtra</p>
+      <p>support&#64;freshmart.com</p>
+      <p>+91 98765 43210</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="brand">🧺 FreshMart</span>
+    <span>© 2026 FreshMart Grocery Store. All rights reserved.</span>
+  </div>
+</footer>

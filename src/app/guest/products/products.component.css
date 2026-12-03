@@ -1,0 +1,43 @@
+.card {
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h1 {
+  font-size: 65px;
+}
+
+.btn-success {
+  background-color: green;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: darkgreen;
+}
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.category-buttons button {
+  background-color: white;
+  color: #333;
+  border: 1px solid #3a8f80;
+  padding: 9px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.category-buttons button:hover {
+  background-color: #3a8f80;
+  color: white;
+}
